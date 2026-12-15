@@ -72,7 +72,7 @@ fn is_nonempty(values: &[String]) -> bool {
 }
 
 fn is_git_revision(value: &str) -> bool {
-    value.len() == GIT_REVISION_HEX_LENGTH && value.bytes().all(|byte| byte.is_ascii_hexdigit())
+    value.len() == GIT_REVISION_HEX_LENGTH && value.bytes().all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
 }
 
 fn is_normalized_relative_path(value: &str) -> bool {
